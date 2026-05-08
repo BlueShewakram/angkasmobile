@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AngkasMaui.Views.BookingHistoryPage"
+             Title="Ride History"
+             BackgroundColor="#0A0E17">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <HorizontalStackLayout Spacing="10">
+                <Frame BackgroundColor="#F97316" CornerRadius="20" WidthRequest="40" HeightRequest="40"
+                       Padding="0" HasShadow="False" BorderColor="Transparent">
+                    <Label Text="H" FontSize="18" FontAttributes="Bold" TextColor="White"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                </Frame>
+                <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                    <Label Text="All Rides" FontSize="22" FontAttributes="Bold" TextColor="White"/>
+                    <Label Text="Your complete booking history" FontSize="13" TextColor="#9CA3AF"/>
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+
+            <ActivityIndicator x:Name="LoadingIndicator" IsRunning="True" IsVisible="True" Color="#F97316"/>
+
+            <Label x:Name="EmptyLabel" Text="No rides yet. Book your first ride!" FontSize="14"
+                   TextColor="#6B7280" HorizontalOptions="Center" IsVisible="False" Margin="0,40,0,0"/>
+
+            <VerticalStackLayout x:Name="BookingList" Spacing="10"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

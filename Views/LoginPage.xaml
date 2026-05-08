@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AngkasMaui.Views.LoginPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#0A0E17">
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,*,Auto" Padding="24" VerticalOptions="Center" MinimumHeightRequest="600">
+
+            <VerticalStackLayout Grid.Row="0" Spacing="4" Margin="0,40,0,40" HorizontalOptions="Center">
+                <Image Source="newpic.png" WidthRequest="80" HeightRequest="80" HorizontalOptions="Center"/>
+                <Label Text="ANGKAS" FontSize="28" FontAttributes="Bold" TextColor="#F97316" HorizontalOptions="Center"/>
+                <Label Text="Ride Safe. Ride Smart." FontSize="14" TextColor="#9CA3AF" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <Frame Grid.Row="1" BackgroundColor="#1A1F2E" BorderColor="#2A2F3E" CornerRadius="20" Padding="24" HasShadow="False">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Welcome Back" FontSize="22" FontAttributes="Bold" TextColor="White"/>
+                    <Label Text="Sign in to continue" FontSize="14" TextColor="#9CA3AF"/>
+
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="📧 Email" FontSize="12" TextColor="#9CA3AF"/>
+                        <Frame BackgroundColor="#0F1320" BorderColor="#2A2F3E" CornerRadius="12" Padding="0" HasShadow="False">
+                            <Entry x:Name="EmailEntry" Placeholder="Enter your email" PlaceholderColor="#6B7280"
+                                   TextColor="White" BackgroundColor="Transparent" Keyboard="Email"
+                                   HeightRequest="50" Margin="16,0"/>
+                        </Frame>
+                    </VerticalStackLayout>
+
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="🔒 Password" FontSize="12" TextColor="#9CA3AF"/>
+                        <Frame BackgroundColor="#0F1320" BorderColor="#2A2F3E" CornerRadius="12" Padding="0" HasShadow="False">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Entry x:Name="PasswordEntry" Placeholder="Enter your password" PlaceholderColor="#6B7280"
+                                       TextColor="White" BackgroundColor="Transparent" IsPassword="True"
+                                       HeightRequest="50" Margin="16,0" Grid.Column="0"/>
+                                <Button x:Name="TogglePasswordBtn" Text="👁️" FontSize="18"
+                                        BackgroundColor="Transparent" TextColor="#9CA3AF"
+                                        WidthRequest="50" HeightRequest="50" Grid.Column="1"
+                                        Clicked="OnTogglePassword"/>
+                            </Grid>
+                        </Frame>
+                    </VerticalStackLayout>
+
+
+                    <Frame x:Name="ErrorFrame" BackgroundColor="#2D1215" BorderColor="#F87171" CornerRadius="10"
+                           Padding="12" HasShadow="False" IsVisible="False">
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="⚠️" FontSize="16" VerticalOptions="Center"/>
+                            <Label x:Name="ErrorLabel" TextColor="#F87171" FontSize="13"
+                                   VerticalOptions="Center" LineBreakMode="WordWrap"
+                                   HorizontalOptions="FillAndExpand"/>
+                        </HorizontalStackLayout>
+                    </Frame>
+
+                    <Button x:Name="LoginBtn" Text="Sign In" FontAttributes="Bold" FontSize="16"
+                            BackgroundColor="#F97316" TextColor="White" CornerRadius="12"
+                            HeightRequest="52" Clicked="OnLoginClicked"/>
+
+                    <ActivityIndicator x:Name="LoadingIndicator" IsVisible="False" IsRunning="False" Color="#F97316"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <VerticalStackLayout Grid.Row="2" Spacing="8" Margin="0,24,0,0" HorizontalOptions="Center">
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                    <Label Text="Don't have an account?" TextColor="#9CA3AF" FontSize="14"/>
+                    <Label Text="Sign Up" TextColor="#F97316" FontSize="14" FontAttributes="Bold">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnGoToRegister"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

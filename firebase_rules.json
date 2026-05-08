@@ -1,0 +1,42 @@
+{
+  "rules": {
+    "passengers": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      ".indexOn": [
+        "UserId"
+      ]
+    },
+    "bikers": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      ".indexOn": [
+        "UserId",
+        "AvailabilityStatus"
+      ]
+    },
+    "bookings": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      ".indexOn": [
+        "PassengerID",
+        "BikerID",
+        "BookingStatus"
+      ]
+    },
+    "payments": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      ".indexOn": [
+        "BookingID"
+      ]
+    },
+    "ratings": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      ".indexOn": [
+        "BookingID"
+      ]
+    }
+  }
+}
